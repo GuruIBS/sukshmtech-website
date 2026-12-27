@@ -11,8 +11,8 @@ export default {
         inter: ['"Inter"', 'sans-serif'],
       },
       colors: {
-        ink: '#0A0F0C',
-        paper: '#FFFFFF',
+        ink: '#0A1230',
+        paper: '#F5F7FC',
         slate: {
           50: '#F8FAFC',
           100: '#F1F5F9',
@@ -27,14 +27,14 @@ export default {
           DEFAULT: '#F4F6F9',
         },
         brand: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FEE8C2',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C',
-          700: '#C2410C',
-          900: '#7C2D12',
+          50: '#FFF7EF',
+          100: '#FFEAD9',
+          200: '#FFD1B1',
+          400: '#FFA361',
+          500: '#FF7A1A',
+          600: '#0A1230',
+          700: '#17244A',
+          900: '#050B20',
         },
         energy: {
           400: '#F59E0B',
@@ -46,8 +46,8 @@ export default {
           100: '#CFFAFE',
           300: '#67E8F9',
           400: '#22D3EE',
-          500: '#06B6D4',
-          600: '#0891B2',
+          500: '#12C7E0',
+          600: '#0E7490',
         },
         emerald: {
           50: '#ECFDF5',
@@ -63,9 +63,13 @@ export default {
           500: '#F43F5E',
         },
         violet: {
+          50: '#F5F3FF',
           100: '#EDE9FE',
+          200: '#DDD6FE',
+          300: '#C4B5FD',
           500: '#8B5CF6',
           600: '#7C3AED',
+          700: '#5B21B6',
         },
       },
       animation: {
@@ -96,10 +100,10 @@ export default {
         },
       },
       boxShadow: {
-        'soft': '0 8px 30px -10px rgba(10, 15, 12, 0.12)',
-        'glow': '0 0 48px -12px rgba(249, 115, 22, 0.35)',
-        'glow-cyan': '0 0 48px -12px rgba(6, 182, 212, 0.35)',
-        'energetic': '0 0 60px -15px rgba(239, 68, 68, 0.4)',
+        'soft': '0 12px 32px -20px rgba(10, 18, 48, 0.22)',
+        'glow': '0 0 36px -18px rgba(124, 58, 237, 0.3)',
+        'glow-cyan': '0 0 36px -18px rgba(18, 199, 224, 0.3)',
+        'energetic': '0 20px 48px -28px rgba(10, 18, 48, 0.3)',
       },
       backdropBlur: {
         xs: '2px',

@@ -1,62 +1,41 @@
-import { useEffect, useState } from 'react';
-
-const categories = [
+const capabilities = [
   {
-    title: 'Frontend',
-    items: ['React 18', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'Framer Motion'],
-    icon: '💻',
-    why: 'Fast, accessible, and built to convert.',
+    title: 'Business fit',
+    items: ['Your user workflows', 'Existing tools and data', 'Accessibility needs', 'Operating constraints'],
+    icon: '◇',
+    why: 'Start with the requirements, not a predetermined stack.',
   },
   {
-    title: 'Backend',
-    items: ['Node.js', 'Python (FastAPI / Django)', 'Laravel (PHP)', 'Go', 'PostgreSQL', 'MongoDB', 'Redis'],
-    icon: '⚙️',
-    why: 'Rock-solid APIs that scale with you.',
+    title: 'Integration planning',
+    items: ['CRM and ERP systems', 'Email and messaging', 'Spreadsheets and databases', 'APIs where available'],
+    icon: '↔',
+    why: 'Confirm access, compatibility and data ownership during discovery.',
   },
   {
-    title: 'AI & Data',
-    items: ['LLM integration', 'RAG pipelines', 'Scikit-learn', 'Pandas', 'Prompt engineering', 'Vector DBs'],
-    icon: '🧠',
-    why: 'Intelligence that drives real ROI — not hype.',
-  },
-  {
-    title: 'DevOps & Cloud',
-    items: ['AWS', 'Vercel', 'Netlify', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux'],
-    icon: '☁️',
-    why: 'Deploy once. Scale forever.',
-  },
-  {
-    title: 'Mobile',
-    items: ['React Native', 'Flutter', 'Swift (iOS)', 'Kotlin (Android)', 'Progressive Web Apps'],
-    icon: '📱',
-    why: 'Your business in every pocket.',
+    title: 'Security and maintainability',
+    items: ['Defined access and roles', 'Reviewable changes', 'Testing based on risk', 'Documentation and handover'],
+    icon: '⌑',
+    why: 'Agree on the controls and evidence that fit the project.',
   },
 ];
 
 export default function Technologies() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <section className="section relative overflow-hidden">
       <div className="container relative z-10">
         <div className="section-head reveal text-center">
-          <span className="kicker">Modern stack, proven in production</span>
-          <h2 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
-            We pick tools that ship. Not tools that trend.
-          </h2>
+          <span className="kicker">Engineering approach</span>
+          <h1 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
+            Technology should fit the problem.
+          </h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            No experimental frameworks. No vendor lock-in. Just production-proven
-            technology that your team can actually maintain.
+            We recommend implementation choices after reviewing your users,
+            integrations, security needs, budget and future maintenance.
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mt-16">
-          {categories.map((cat, i) => {
+          {capabilities.map((cat, i) => {
             return (
               <div
                 key={i}

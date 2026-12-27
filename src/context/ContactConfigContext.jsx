@@ -1,21 +1,25 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 
-const defaultConfig = {
-  email: 'sukshmsoft@outlook.com',
-  phone: '8624954249',
+export const DEFAULT_CONTACT_CONFIG = {
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'admin@sukshmsoft.com',
+  phone: import.meta.env.VITE_CONTACT_PHONE || '+91 8624954249',
 };
 
-const ContactConfigContext = createContext(defaultConfig);
+export function getPhoneHref(phone) {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
+
+const ContactConfigContext = createContext(DEFAULT_CONTACT_CONFIG);
 
 export function ContactConfigProvider({ children }) {
-  const [config, setConfig] = useState(defaultConfig);
+  const [config, setConfig] = useState(DEFAULT_CONTACT_CONFIG);
 
   const updateConfig = useCallback((updates) => {
     setConfig((prev) => ({ ...prev, ...updates }));
   }, []);
 
   const resetConfig = useCallback(() => {
-    setConfig(defaultConfig);
+    setConfig(DEFAULT_CONTACT_CONFIG);
   }, []);
 
   return (

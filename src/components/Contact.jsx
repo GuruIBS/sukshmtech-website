@@ -1,53 +1,52 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import SEO from './SEO';
-import { useContactConfig } from '../context/ContactConfigContext';
-
-const ICONS = {
-  Mail: '✉️',
-  Phone: '📞',
-  MapPin: '📍',
-  ArrowRight: '▶',
-  ShieldCheck: '🛡️',
-  Clock: '🕐',
-  Users: '👥',
-};
+import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
 
 export default function Contact() {
   const { config } = useContactConfig();
   const [status, setStatus] = useState(null); // 'success' | 'error'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus(null);
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
+    setStatus('sending');
+    const form = e.currentTarget;
 
-    setTimeout(() => {
-      console.log('Submitted to', config.email, data);
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Contact form submission returned ${response.status}`);
+      }
+
       setStatus('success');
-      e.target.reset();
-    }, 800);
+      form.reset();
+    } catch (error) {
+      console.error('Contact form submission failed', error);
+      setStatus('error');
+    }
   };
 
   return (
-    <section id="contact" className="section relative overflow-hidden">
+    <section id="contact" className="section relative overflow-hidden bg-ink pt-32 text-white">
       <SEO path="/contact" />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-600 to-brand-900" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-white/10 rounded-full blur-[120px] pointer-events-none -mt-20" />
+      <div className="dot-grid absolute inset-0 opacity-30" aria-hidden="true" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/10 rounded-full blur-[120px] pointer-events-none -mt-20" />
       <div className="absolute bottom-0 right-1/2 translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none -mb-20" />
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="md:col-span-5 lg:col-span-6 reveal">
             <span className="kicker light">One conversation away</span>
-            <h2 className="mt-4 mb-6 text-3xl lg:text-5xl font-black text-white text-balance">
-              Don&apos;t hire an agency. Partner with us.
-            </h2>
+            <h1 className="mt-4 mb-6 text-3xl lg:text-5xl font-black text-white text-balance">
+              Tell us what you want to simplify.
+            </h1>
             <p className="text-lg text-slate-300 mb-12 leading-relaxed">
-              We&apos;ll build your website, software, or AI solution — and stay
-              until it&apos;s earning you money. Book a discovery call and get a
-              free project roadmap within 48 hours.
+              Share the process, the people involved and what good looks like.
+              We will confirm the next step clearly.
             </p>
 
             <div className="space-y-6">
@@ -55,27 +54,27 @@ export default function Contact() {
                 <span className="text-xl">🛡️</span>
                 <div>
                   <p className="text-xs font-bold text-white uppercase tracking-wider mb-1">
-                    No outsourcing
+                    Project team
                   </p>
-                  <p className="text-sm text-slate-200">In-house team. No freelancers.</p>
+                  <p className="text-sm text-slate-200">Delivery roles are discussed during project scoping.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/10 border border-white/20">
                 <span className="text-xl">🕐</span>
                 <div>
                   <p className="text-xs font-bold text-white uppercase tracking-wider mb-1">
-                    Under 2 hours
+                    Support terms
                   </p>
-                  <p className="text-sm text-slate-200">Average support response time</p>
+                  <p className="text-sm text-slate-200">Support scope and response targets are agreed for each engagement.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/10 border border-white/20">
                 <span className="text-xl">👥</span>
                 <div>
                   <p className="text-xs font-bold text-white uppercase tracking-wider mb-1">
-                    You own it all
+                    Ownership terms
                   </p>
-                  <p className="text-sm text-slate-200">Code, design, IP — forever</p>
+                  <p className="text-sm text-slate-200">Code, design and IP terms are documented in the agreement.</p>
                 </div>
               </div>
             </div>
@@ -106,7 +105,7 @@ export default function Contact() {
                     Phone / WhatsApp
                   </p>
                   <a
-                    href={`tel:${config.phone}`}
+                    href={getPhoneHref(config.phone)}
                     className="text-base text-white hover:text-cyan-300 transition-colors font-bold"
                   >
                     {config.phone}
@@ -128,16 +127,18 @@ export default function Contact() {
           </div>
 
           <div className="md:col-span-7 lg:col-span-6 reveal" style={{ transitionDelay: '100ms' }}>
-            <form onSubmit={handleSubmit} className="space-y-4" name="contact" netlify="true" netlify-honeypot="bot-field">
-              <div style={{ display: 'none' }}>
-                <label>Don&apos;t fill this out if you&apos;re human: </label>
-                <input name="bot-field" />
+            <form onSubmit={handleSubmit} className="space-y-4" method="POST" name="contact" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="contact" />
+              <div hidden>
+                <label htmlFor="contact-bot-field">Don&apos;t fill this out if you&apos;re human:</label>
+                <input id="contact-bot-field" name="bot-field" tabIndex={-1} autoComplete="off" />
               </div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="field">
-                  <span>Name</span>
+                  <label htmlFor="contact-name">Name</label>
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
                     placeholder="Your full name"
                     required
@@ -145,9 +146,10 @@ export default function Contact() {
                   />
                 </div>
                 <div className="field">
-                  <span>Email</span>
+                  <label htmlFor="contact-email">Email</label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
                     placeholder="you@company.com"
                     required
@@ -156,13 +158,14 @@ export default function Contact() {
                 </div>
               </div>
               <div className="field">
-                <span>What do you need built?</span>
+                <label htmlFor="contact-interest">What do you need built?</label>
                 <select
+                  id="contact-interest"
                   name="interest"
                   required
                   className="field-input"
                 >
-                  <option value="website">Website that converts</option>
+                  <option value="website">Website or web app</option>
                   <option value="custom">Custom business software</option>
                   <option value="ai">AI solution</option>
                   <option value="retailer">Sukshmsoft Retailer demo</option>
@@ -170,8 +173,9 @@ export default function Contact() {
                 </select>
               </div>
               <div className="field">
-                <span>What&apos;s your timeline?</span>
+                <label htmlFor="contact-timeline">What&apos;s your timeline?</label>
                 <select
+                  id="contact-timeline"
                   name="timeline"
                   className="field-input"
                 >
@@ -182,8 +186,9 @@ export default function Contact() {
                 </select>
               </div>
               <div className="field">
-                <span>Tell us about your project</span>
+                <label htmlFor="contact-message">Tell us about your project</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   rows="5"
                   placeholder="What are you building? What problem are you solving?"
@@ -193,13 +198,20 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 className="btn btn-primary btn-lg btn-block w-full shadow-soft hover:shadow-brand-500/40 transition-all"
               >
-                Get my free roadmap <span className="text-xl">▶</span>
+                {status === 'sending' ? 'Sending...' : 'Send project enquiry'} <span className="text-xl">▶</span>
               </button>
               {status === 'success' ? (
-                <p className="text-sm text-emerald-400 text-center font-bold">
-                  Thanks! We&apos;ll send your roadmap to {config.email} within 48 hours.
+                <p role="status" className="text-sm text-emerald-400 text-center font-bold">
+                  Thanks — your enquiry was submitted.
+                </p>
+              ) : null}
+              {status === 'error' ? (
+                <p role="alert" className="text-sm text-red-300 text-center font-bold">
+                  We couldn&apos;t submit your enquiry. Please try again or email{' '}
+                  <a href={`mailto:${config.email}`} className="underline">{config.email}</a>.
                 </p>
               ) : null}
             </form>

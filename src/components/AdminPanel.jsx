@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, Save, AlertCircle, CheckCircle } from 'lucide-react';
-import { useContactConfig } from '../context/ContactConfigContext';
+import { DEFAULT_CONTACT_CONFIG, useContactConfig } from '../context/ContactConfigContext';
 
 export default function AdminPanel() {
   const { config, updateConfig, resetConfig } = useContactConfig();
@@ -32,8 +32,8 @@ export default function AdminPanel() {
   };
 
   const handleReset = () => {
-    setLocal({ email: 'sukshmsoft@outlook.com', phone: '8624954249' });
-    updateConfig({ email: 'sukshmsoft@outlook.com', phone: '8624954249' });
+    setLocal(DEFAULT_CONTACT_CONFIG);
+    resetConfig();
     setStatus('success');
     setTimeout(() => setStatus(null), 3000);
   };
@@ -43,7 +43,7 @@ export default function AdminPanel() {
       <div className="reveal p-8 lg:p-12 rounded-[2rem] border border-slate-200 bg-white shadow-soft">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-ink">Admin — Contact Settings</h2>
+            <h1 className="text-2xl font-bold text-ink">Admin — Contact Settings</h1>
             <p className="text-slate-600">
               Configure the public contact email and phone displayed across the site.
             </p>
@@ -52,32 +52,34 @@ export default function AdminPanel() {
 
         <form onSubmit={handleSave} className="space-y-6">
           <div className="field">
-            <label className="flex items-center gap-2">
+            <label htmlFor="admin-contact-email" className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-slate-500" />
               <span>Contact Email</span>
             </label>
             <input
               type="email"
+              id="admin-contact-email"
               name="email"
               value={local.email}
               onChange={(e) => handleChange('email', e.target.value)}
-              placeholder="sukshmsoft@outlook.com"
+              placeholder={DEFAULT_CONTACT_CONFIG.email}
               required
               className="field-input"
             />
           </div>
 
           <div className="field">
-            <label className="flex items-center gap-2">
+            <label htmlFor="admin-contact-phone" className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-slate-500" />
               <span>Contact Phone</span>
             </label>
             <input
               type="tel"
+              id="admin-contact-phone"
               name="phone"
               value={local.phone}
               onChange={(e) => handleChange('phone', e.target.value)}
-              placeholder="8624954249"
+              placeholder={DEFAULT_CONTACT_CONFIG.phone}
               required
               className="field-input"
             />

@@ -1,20 +1,26 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
-import { useContactConfig } from '../context/ContactConfigContext';
 
 const links = [
   { to: '/services', label: 'Services' },
-  { to: '/industries', label: 'Industries' },
+  { to: '/ai', label: 'AI solutions' },
+  { to: '/security', label: 'Security' },
+  { to: '/how-we-work', label: 'How we work' },
   { to: '/case-studies', label: 'Case studies' },
-  { to: '/technologies', label: 'Technologies' },
   { to: '/about', label: 'About' },
-  { to: '/process', label: 'Process' },
   { to: '/contact', label: 'Contact' },
 ];
 
+const darkHeaderPaths = new Set([
+  '/',
+  '/ai',
+  '/security',
+  '/how-we-work',
+  '/contact',
+]);
+
 export default function Navbar() {
-  const { config } = useContactConfig();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -25,13 +31,21 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
   const isActive = (to) => location.pathname === to;
+  const useLightHeader = scrolled === false && darkHeaderPaths.has(location.pathname);
+  const linkColor = useLightHeader
+    ? 'text-white/85 hover:text-cyan-300'
+    : 'text-ink/70 hover:text-brand-600';
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? 'bg-white/85 backdrop-blur-md border-b border-slate-100 shadow-soft'
+          ? 'bg-paper/95 backdrop-blur-xl border-b border-slate-200/80 shadow-soft'
           : 'bg-transparent'
       }`}
     >
@@ -40,18 +54,22 @@ export default function Navbar() {
           <Link
             to="/"
             className="flex items-center gap-2.5"
-            aria-label="Sukshm Technologies home"
+            aria-label="Sukshmsoft Technologies home"
           >
-            <Logo height={40} wide />
+            <Logo height={40} wide textVariant={useLightHeader ? 'light' : 'dark'} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
             {links.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`text-ink/70 hover:text-brand-600 transition-colors ${
-                  isActive(link.to) ? 'text-brand-600 font-bold' : ''
+                className={`${linkColor} transition-colors ${
+                  isActive(link.to)
+                    ? useLightHeader
+                      ? 'text-cyan-300 font-bold'
+                      : 'text-brand-600 font-bold'
+                    : ''
                 }`}
               >
                 {link.label}
@@ -67,8 +85,12 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <button
-              className={`lg:hidden p-2.5 rounded-2xl text-ink/70 hover:bg-brand-50 transition-colors ${
-                open ? 'text-brand-600' : ''
+              className={`lg:hidden p-2.5 rounded-2xl transition-colors ${
+                useLightHeader
+                  ? 'text-white hover:bg-white/10'
+                  : 'text-ink/70 hover:bg-brand-50'
+              } ${
+                open ? (useLightHeader ? 'text-cyan-300' : 'text-brand-600') : ''
               }`}
               onClick={() => setOpen(!open)}
               aria-expanded={open}
@@ -81,7 +103,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-white border-b border-slate-100">
+        <div className="lg:hidden bg-paper border-b border-slate-200">
           <div className="container mx-auto px-4 py-6 space-y-4">
             {links.map((link) => (
               <Link

@@ -12,25 +12,25 @@ const features = [
     icon: 'ShoppingCart',
     color: 'text-brand-600',
     title: 'Smart Inventory',
-    text: 'Track stock across multiple locations. Get low-stock alerts before you run out — not after.',
+    text: 'Illustrates stock tracking and configurable low-stock notifications.',
   },
   {
     icon: 'Receipt',
     color: 'text-emerald-600',
-    title: 'GST-Ready Billing',
-    text: 'Create professional invoices in seconds. Auto-tax calculation, zero errors.',
+    title: 'Invoice and tax fields',
+    text: 'Invoice fields and tax handling need to be confirmed against project requirements.',
   },
   {
     icon: 'BarChart3',
     color: 'text-cyan-600',
     title: 'Reports & Analytics',
-    text: 'Sales, purchases, expenses, profit — all at a glance. Export to PDF or Excel with one click.',
+    text: 'Illustrates sales summaries; reporting and export needs are scoped per project.',
   },
   {
     icon: 'Bot',
     color: 'text-violet-600',
     title: 'AI Demand Forecasting',
-    text: 'Know what to restock before you run out. Powered by your actual sales history.',
+    text: 'Illustrates stock suggestions based on historical sales, subject to data quality and human review.',
   },
 ];
 
@@ -51,16 +51,16 @@ export default function Product() {
         <div className="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="md:col-span-5 lg:col-span-6 order-2 lg:order-1">
             <div className="reveal">
-              <span className="kicker light">Built by us. Battle-tested by retailers.</span>
-              <h2 className="mt-4 mb-6 text-3xl lg:text-5xl font-black text-ink">
+              <span className="kicker light">Product concept preview</span>
+              <h1 className="mt-4 mb-6 text-3xl lg:text-5xl font-black text-ink">
                 Sukshmsoft <span className="grad-text">Retailer</span>
-              </h2>
+              </h1>
               <p className="text-lg text-slate-600 mb-8 leading-relaxed font-medium">
-                The only retail OS you need. Manage stock, bill customers in
-                seconds, and see exactly how your business is performing — all
-                from one clean dashboard. Built by Sukshm Technologies, used by
-                retailers across India.
+                An illustrative retail workflow concept. This sample interface
+                shows possible inventory, billing and reporting features; the
+                figures below are sample data, not live business activity.
               </p>
+              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-500">Illustrative capabilities</p>
               <ul className="space-y-5 mb-10">
                 {features.map((f, i) => {
                   return (
@@ -96,7 +96,7 @@ export default function Product() {
               {/* App header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate/50">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-sm">
+                  <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-ink font-bold text-sm">
                     S
                   </div>
                   <span className="text-sm font-semibold text-ink tracking-tight">Sukshmsoft Retailer</span>
@@ -109,17 +109,20 @@ export default function Product() {
               </div>
 
               <div className="p-6">
+                <p className="mb-4 rounded-lg border border-violet-100 bg-violet-50 px-3 py-2 text-xs font-semibold text-violet-700">
+                  Sample data — not live retailer activity
+                </p>
                 {/* Stats row */}
                 <div className="grid grid-cols-2 gap-4 mb-6">
                   <div className="p-4 rounded-xl border border-slate-100 bg-white">
-                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Today's revenue</p>
+                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Revenue (sample)</p>
                     <p className="text-2xl font-bold text-ink">₹ 62,450</p>
                     <div className="w-full h-1.5 mt-2 bg-slate/100 rounded-full overflow-hidden">
                       <div className="h-full bg-brand-500 rounded-full" style={{ width: '78%' }} />
                     </div>
                   </div>
                   <div className="p-4 rounded-xl border border-slate-100 bg-white">
-                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bills today</p>
+                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bills (sample)</p>
                     <p className="text-2xl font-bold text-ink">128</p>
                     <div className="w-full h-1.5 mt-2 bg-slate/100 rounded-full overflow-hidden">
                       <div className="h-full bg-cyan-500 rounded-full" style={{ width: '56%' }} />
@@ -131,7 +134,7 @@ export default function Product() {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center mb-2">
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Recent activity</p>
-                    <span className="text-xs text-slate-400">Updated 2 min ago</span>
+                    <span className="text-xs text-slate-400">Illustrative data</span>
                   </div>
                   <div className="space-y-2">
                     {[

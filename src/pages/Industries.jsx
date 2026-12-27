@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const ICONS = {
@@ -16,66 +15,58 @@ const industries = [
     icon: 'ShoppingCart',
     color: 'text-brand-600',
     title: 'Retail & E-commerce',
-    text: 'POS, inventory, and billing systems that keep stores running — online and offline. Sukshmsoft Retailer included.',
+    text: 'Illustrative scope: inventory and billing workflows, based on the store’s requirements.',
     bg: 'bg-brand-50',
   },
   {
     icon: 'School',
     color: 'text-emerald-600',
     title: 'Education & EdTech',
-    text: 'Student portals, learning management systems, and admin dashboards built for institutions.',
+    text: 'Illustrative scope: student portals, learning workflows and administration tools.',
     bg: 'bg-emerald-50',
   },
   {
     icon: 'Building2',
     color: 'text-cyan-600',
     title: 'Healthcare',
-    text: 'Patient management, appointment scheduling, and secure records — compliance built in.',
+    text: 'Illustrative scope: appointment and record workflows. Privacy and regulatory requirements need project-specific review.',
     bg: 'bg-cyan-50',
   },
   {
     icon: 'Factory',
     color: 'text-violet-600',
     title: 'Manufacturing',
-    text: 'Production tracking, supply chain tools, and shop-floor dashboards built for the factory floor.',
+    text: 'Illustrative scope: production tracking, supply chain workflows and operational dashboards.',
     bg: 'bg-violet-50',
   },
   {
     icon: 'Droplet',
     color: 'text-rose-600',
     title: 'Logistics & Transport',
-    text: 'Fleet tracking, delivery management, and route optimization for moving goods efficiently.',
+    text: 'Illustrative scope: fleet, delivery and route-planning workflows.',
     bg: 'bg-rose-50',
   },
   {
     icon: 'Layers',
     color: 'text-amber-600',
     title: 'Professional Services',
-    text: 'CRM, billing portals, and practice management for consultants, agencies, and firms.',
+    text: 'Illustrative scope: client records, billing workflows and practice-management tools.',
     bg: 'bg-amber-50',
   },
 ];
 
 export default function Industries() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <section className="section relative overflow-hidden">
       <div className="container relative z-10">
         <div className="section-head reveal text-center">
-          <span className="kicker">Every industry, one solution</span>
-          <h2 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
-            Your industry. Our expertise.
-          </h2>
+          <span className="kicker">Illustrative use cases</span>
+          <h1 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
+            Possible workflows for different sectors.
+          </h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            We don&apos;t do generic. Every solution is shaped around how your
-            sector actually works — retail, healthcare, manufacturing, education,
-            logistics, or professional services.
+            These examples are starting points for discussion, not claims of
+            completed projects or sector-specific certifications.
           </p>
         </div>
 

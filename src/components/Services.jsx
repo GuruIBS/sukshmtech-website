@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const ICONS = {
@@ -16,30 +15,30 @@ const services = [
   {
     id: 'web',
     icon: 'Code2',
-    title: 'Websites That Actually Convert',
-    tagline: 'Not just a brochure — a revenue engine.',
+    title: 'Websites and Digital Products',
+    tagline: 'Clear customer journeys and useful digital experiences.',
     description:
-      "Most websites look pretty and do nothing. Ours are built to sell. Mobile-first, SEO-native, lightning-fast, and designed around your customer journey — not your ego.",
-    features: ['Conversion-optimized UX', 'SEO-built-in from day one', 'Sub-2 second load times', 'CMS you can actually use'],
-    badge: 'Most popular',
+      'We design and build responsive websites around your audience, content and business goals.',
+    features: ['Responsive interface', 'Search-friendly structure', 'Performance goals agreed per project', 'Content management when in scope'],
+    badge: 'Web',
   },
   {
     id: 'custom',
     icon: 'Layers',
     title: 'Custom Business Software',
-    tagline: 'Software that fits your business — not the other way around.',
+    tagline: 'Software planned around your business requirements.',
     description:
-      'Off-the-shelf tools force you to change how you work. We build CRM, billing, inventory, portals, and internal tools shaped around your actual workflow. Your team will wonder how they ever lived without it.',
+      'Plan and build CRM, billing, inventory, portals and internal tools around the workflows you identify.',
     features: ['Custom CRM & ERP', 'Billing & invoicing systems', 'Customer portals', 'Internal dashboards & analytics'],
     badge: 'Custom built',
   },
   {
     id: 'ai',
     icon: 'Brain',
-    title: 'AI That Works While You Sleep',
-    tagline: 'Intelligence that drives real ROI — not hype.',
+    title: 'AI Workflow Automation',
+    tagline: 'Automate suitable repetitive work with clear review points.',
     description:
-      'Chatbots that close deals. Forecasting that prevents stockouts. Document automation that saves 20 hours a week. We embed AI where it makes money, not where it looks good in a demo.',
+      'Explore where AI may help with document handling, forecasting or support. Define human review, limits and success measures before relying on results.',
     features: ['AI chatbots & assistants', 'Demand forecasting', 'Document automation', 'Predictive analytics'],
     badge: 'AI-first',
   },
@@ -47,40 +46,33 @@ const services = [
     id: 'product',
     icon: 'Package',
     title: 'Product Engineering',
-    tagline: 'From napkin sketch to paying customers.',
+    tagline: 'From an early idea to a working product.',
     description:
-      "Full-cycle product development: strategy, design, engineering, cloud deployment, and support. We don't hand you code and disappear. We stay until your product is earning.",
+      'Scope discovery, design, engineering, deployment and ongoing support to fit the product and team.',
     features: ['Product strategy & roadmap', 'UI/UX design', 'Cloud deployment', 'Long-term growth support'],
     badge: 'Full-cycle',
   },
 ];
 
-const guarantees = [
+const workingPrinciples = [
   {
     icon: 'ShieldCheck',
-    title: 'No outsourcing. Ever.',
-    text: 'Every line of code is written by our in-house team. No freelancers, no subcontractors, no surprises.',
+    title: 'Scope before build',
+    text: 'Review the proposed scope, assumptions, milestones and acceptance criteria before work starts.',
   },
   {
     icon: 'CheckCircle',
-    title: 'Fixed scope, fixed price',
-    text: 'We agree on what you&apos;re getting and what it costs before we start. No hidden fees, no scope creep.',
+    title: 'Ownership in writing',
+    text: 'Document code, design, data and third-party license terms in the project agreement.',
   },
   {
     icon: 'ArrowRight',
-    title: 'Ownership from day one',
-    text: 'You own everything — code, design, IP. We build it, you keep it. Forever.',
+    title: 'Human review points',
+    text: 'Identify decisions and actions that should remain under your team’s control.',
   },
 ];
 
 export default function Services() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <section id="services" className="section relative overflow-hidden">
       {/* Decorative */}
@@ -88,14 +80,13 @@ export default function Services() {
 
       <div className="container relative z-10">
         <div className="section-head reveal text-center">
-          <span className="kicker">One partner. Everything.</span>
-          <h2 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
-            You don&apos;t need five vendors. You need us.
-          </h2>
+          <span className="kicker">Services</span>
+          <h1 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
+            Start with the problem you want to solve.
+          </h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Most businesses juggle a web agency, a software shop, an AI consultant,
-            and a freelancer. We replace all of them. One team, one point of contact,
-            one outcome: your business grows.
+            Bring software, web and AI requirements into one conversation. We’ll help
+            define the right scope before recommending a build.
           </p>
         </div>
 
@@ -108,7 +99,7 @@ export default function Services() {
                 style={{ transitionDelay: `${services.indexOf(s) * 80}ms` }}
               >
                 <div className="flex justify-between items-start mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors shadow-glow">
+                  <div className="w-14 h-14 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-700 group-hover:bg-violet-600 group-hover:text-white transition-colors">
                     <span className="text-3xl">{ICONS[s.icon]}</span>
                   </div>
                   <span className={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full ${s.badge === 'Most popular' ? 'bg-brand-100 text-brand-600 border border-brand-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}`}>
@@ -147,14 +138,14 @@ export default function Services() {
 
         {/* Guarantees */}
         <div className="mt-24 grid md:grid-cols-3 gap-6">
-          {guarantees.map((g, i) => {
+          {workingPrinciples.map((g, i) => {
             return (
               <div
                 key={i}
                 className={`reveal p-8 rounded-2xl border border-slate-100 bg-white shadow-soft`}
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
-                <div className="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center text-violet-700 mb-6">
                   <span className="text-xl">{ICONS[g.icon]}</span>
                 </div>
                 <h4 className="text-lg font-bold text-ink mb-3">{g.title}</h4>

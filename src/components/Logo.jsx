@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function Logo({ className = '', height = 40, wide = true }) {
+export default function Logo({ className = '', height = 40, wide = true, textVariant = 'dark' }) {
   const [hovered, setHovered] = useState(false);
   const imgStyle = {
     transition: 'transform 0.3s ease, filter 0.3s ease',
@@ -11,26 +11,22 @@ export default function Logo({ className = '', height = 40, wide = true }) {
   return (
     <div
       className={`flex items-center gap-2.5 cursor-pointer ${className}`}
-      aria-label="Sukshm Technologies home"
+      aria-label="Sukshmsoft Technologies home"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      role="link"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') window.location.href = '#top';
-      }}
     >
       <img
         src="/logo.png"
-        alt="Sukshm Technologies logo"
+        alt="Sukshmsoft Technologies logo"
         width={height * 2.4}
         height={height}
         style={imgStyle}
         draggable={false}
       />
       {wide && (
-        <span className="font-bold text-2xl tracking-tight text-ink lg:text-3xl">
-          SUKSHM <span className="text-brand-600">TECHNOLOGY</span>
+        <span className={`flex flex-col text-lg font-bold leading-[0.95] tracking-tight sm:text-xl ${textVariant === 'light' ? 'text-white' : 'text-ink'}`}>
+          <span>SUKSHMSOFT</span>
+          <span className={`mt-1 ${textVariant === 'light' ? 'text-violet-200' : 'text-violet-700'}`}>TECHNOLOGIES</span>
         </span>
       )}
     </div>

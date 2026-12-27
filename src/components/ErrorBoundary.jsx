@@ -5,6 +5,8 @@ export default function ErrorBoundary({ children, fallback }) {
   const [error, setError] = useState(null);
 
   if (hasError) {
+    if (fallback) return fallback;
+
     return (
       <section className="flex items-center justify-center min-h-screen bg-white p-8">
         <div className="max-w-md text-center">

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
 
 export default function Terms() {
+  const { config } = useContactConfig();
   return (
     <section className="section max-w-3xl mx-auto">
       <div className="reveal p-8 lg:p-12 rounded-[2rem] border border-slate-200 bg-white shadow-soft">
@@ -14,29 +16,28 @@ export default function Terms() {
 
         <h2 className="text-xl font-bold text-ink mt-12 mb-4">1. Acceptance of Terms</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          By accessing or using the Sukshm Technologies website and services, you
-          agree to be bound by these Terms of Service. If you do not agree, please
-          do not use our services.
+          These terms apply to your use of the Sukshmsoft Technologies website.
+          Separate written agreements govern any project services we agree to provide.
         </p>
 
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">2. Services</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          We provide website development, custom business software, AI-driven
-          solutions, and product engineering. Project scope, timelines, and pricing
-          are agreed upon in writing before work begins.
+          Website descriptions are general information, not an offer to perform a
+          particular project. Any services, scope, fees, milestones, delivery,
+          support and acceptance criteria must be agreed in a separate written
+          project agreement before work begins. If that agreement conflicts with
+          these website terms, the project agreement applies to that engagement.
         </p>
 
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">3. Intellectual Property</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          All content on this website — including the logo, text, design, and code —
-          is the property of Sukshm Technologies and is protected by copyright and
-          trademark laws. Custom work delivered to clients transfers upon full
-          payment per the signed agreement.
+          Ownership and licensing for custom project work are defined in the
+          signed project agreement. Please review those terms before work begins.
         </p>
 
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">4. Limitation of Liability</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          To the fullest extent permitted by law, Sukshm Technologies is not liable
+          To the fullest extent permitted by law, Sukshmsoft Technologies is not liable
           for indirect, incidental, or consequential damages arising from the use or
           inability to use our services.
         </p>
@@ -44,10 +45,10 @@ export default function Terms() {
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">5. Contact Us</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
           For questions about these Terms, contact us at{' '}
-          <a href="mailto:sukshmsoft@outlook.com" className="text-brand-600 hover:underline">
-            sukshmsoft@outlook.com
+          <a href={`mailto:${config.email}`} className="text-brand-600 hover:underline">
+            {config.email}
           </a>
-          or call <a href="tel:8624954249" className="text-brand-600 hover:underline">8624954249</a>.
+          {' '}or call <a href={getPhoneHref(config.phone)} className="text-brand-600 hover:underline">{config.phone}</a>.
         </p>
 
         <nav className="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-4">

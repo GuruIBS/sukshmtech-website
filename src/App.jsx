@@ -14,18 +14,20 @@ import About from './components/About';
 import Process from './components/Process';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
-import AdminPanel from './components/AdminPanel';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
+import AISolutions from './pages/AISolutions';
+import Security from './pages/Security';
+import HowWeWork from './pages/HowWeWork';
 
 export default function App() {
   return (
     <ContactConfigProvider>
       <Router>
-        <div className="flex flex-col min-h-screen bg-white text-ink">
+        <div className="flex min-h-screen flex-col bg-paper text-ink">
           <Navbar />
-          <main className="flex-1">
+          <main className="site-main flex-1">
             <Routes>
               <Route path="/" element={<Hero />} />
               <Route path="/services" element={<Services />} />
@@ -34,10 +36,12 @@ export default function App() {
               <Route path="/technologies" element={<Technologies />} />
               <Route path="/product" element={<Product />} />
               <Route path="/about" element={<About />} />
+              <Route path="/ai" element={<AISolutions />} />
+              <Route path="/security" element={<Security />} />
+              <Route path="/how-we-work" element={<HowWeWork />} />
               <Route path="/process" element={<Process />} />
               <Route path="/testimonials" element={<Testimonials />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/admin" element={<AdminPanel />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />

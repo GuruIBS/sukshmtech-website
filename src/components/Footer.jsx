@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
-import { useContactConfig } from '../context/ContactConfigContext';
+import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
 
 const navLinks = [
   { to: '/services', label: 'Websites', key: 'nav-websites' },
@@ -13,7 +13,7 @@ const companyLinks = [
   { to: '/about', label: 'About', key: 'comp-about' },
   { to: '/industries', label: 'Industries', key: 'comp-industries' },
   { to: '/case-studies', label: 'Case studies', key: 'comp-case-studies' },
-  { to: '/technologies', label: 'Technologies', key: 'comp-technologies' },
+  { to: '/technologies', label: 'Engineering approach', key: 'comp-engineering' },
   { to: '/process', label: 'Process', key: 'comp-process' },
   { to: '/product', label: 'Sukshmsoft Retailer', key: 'comp-product' },
   { to: '/contact', label: 'Contact', key: 'comp-contact' },
@@ -35,40 +35,14 @@ export default function Footer() {
             <Link
               to="/"
               className="flex items-center gap-2.5 mb-8"
-              aria-label="Sukshm Technologies home"
+              aria-label="Sukshmsoft Technologies home"
             >
-              <Logo height={44} wide />
+              <Logo height={44} wide textVariant="light" />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-8">
-              Your in-house engineering team — websites, custom software,
-              and AI-driven products. One partner. One outcome.
+              Custom software, websites and AI-enabled workflows shaped around
+              each business&apos;s requirements.
             </p>
-            <div className="flex gap-5">
-              <a
-                href="#"
-                key="social-linkedin"
-                className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-white hover:bg-brand-500 hover:shadow-glow transition-all duration-300"
-                aria-label="LinkedIn"
-              >
-                <span style={{ fontSize: '20px' }}>in</span>
-              </a>
-              <a
-                href="#"
-                key="social-instagram"
-                className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-white hover:bg-brand-500 hover:shadow-glow transition-all duration-300"
-                aria-label="Instagram"
-              >
-                <span style={{ fontSize: '20px' }}>📷</span>
-              </a>
-              <a
-                href="#"
-                key="social-x"
-                className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-white hover:bg-brand-500 hover:shadow-glow transition-all duration-300"
-                aria-label="X"
-              >
-                <span style={{ fontSize: '20px' }}>𝕏</span>
-              </a>
-            </div>
           </div>
 
           <div className="md:col-span-3 lg:col-span-3">
@@ -122,7 +96,7 @@ export default function Footer() {
                 </div>
                 <a
                   href={`mailto:${config.email}`}
-                  className="text-sm text-slate-300 hover:text-brand-400 transition-colors font-medium"
+                  className="min-w-0 break-all text-sm text-slate-300 hover:text-brand-400 transition-colors font-medium"
                 >
                   {config.email}
                 </a>
@@ -132,7 +106,7 @@ export default function Footer() {
                   <span style={{ fontSize: '20px' }}>📞</span>
                 </div>
                 <a
-                  href={`tel:${config.phone}`}
+                  href={getPhoneHref(config.phone)}
                   className="text-sm text-slate-300 hover:text-brand-400 transition-colors font-medium"
                 >
                   {config.phone}
@@ -144,7 +118,7 @@ export default function Footer() {
 
         <div className="mt-20 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-xs text-slate-500 font-medium">
-            © {new Date().getFullYear()} Sukshm Technologies. All rights reserved.
+            © {new Date().getFullYear()} Sukshmsoft Technologies. All rights reserved.
           </p>
           <div className="flex gap-8 text-xs text-slate-500">
             <Link to="/privacy" className="hover:text-brand-400 transition-colors font-medium">

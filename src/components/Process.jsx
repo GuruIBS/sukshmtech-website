@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-
 const ICONS = {
   Target: '🎯',
   Edit3: '✏️',
@@ -13,47 +11,40 @@ const steps = [
     num: '01',
     icon: 'Target',
     title: 'Discover',
-    text: 'We listen. We ask the hard questions. We understand your goals, users, and constraints before writing a single line.',
+    text: 'Align on the problem, users, goals and constraints before agreeing on a scope.',
   },
   {
     num: '02',
     icon: 'Edit3',
     title: 'Design',
-    text: 'We map the experience and craft a clear interface — then get your sign-off before we build.',
+    text: 'Map the experience and agree on the design and approval points before implementation.',
   },
   {
     num: '03',
     icon: 'Code',
     title: 'Build',
-    text: 'We develop in tight iterations. You see working software early — not a slide deck months later.',
+    text: 'Agree on milestones and reviewable increments that fit the project.',
   },
   {
     num: '04',
     icon: 'Rocket',
     title: 'Launch & Support',
-    text: 'We deploy, monitor, and keep improving. You own the code. We keep it earning.',
+    text: 'Define launch, handover, ownership and ongoing support terms in the project agreement.',
   },
 ];
 
 export default function Process() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <section id="process" className="section relative overflow-hidden">
       <div className="container relative z-10">
         <div className="section-head reveal text-center">
-          <span className="kicker">No surprises. Just shipping.</span>
-          <h2 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
+          <span className="kicker">A clear sequence</span>
+          <h1 className="text-3xl lg:text-5xl font-black text-ink mt-4 mb-6">
             A process built around you — not us.
-          </h2>
+          </h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            From first conversation to long-term support, you always know what&apos;s
-            happening and what comes next. No black boxes. No missed deadlines.
+            Review points, deliverables and next steps are agreed as part of the
+            project plan, so both sides can track progress.
           </p>
         </div>
 
@@ -66,14 +57,14 @@ export default function Process() {
                 style={{ transitionDelay: `${steps.indexOf(step) * 100}ms` }}
               >
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors shadow-glow">
+                  <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-700 group-hover:bg-violet-600 group-hover:text-white transition-colors">
                     <span className="text-2xl">{ICONS[step.icon]}</span>
                   </div>
                   <span className="text-xl">{ICONS[step.icon]}</span>
                 </div>
                 <h4 className="text-lg font-bold text-ink mb-4">{step.title}</h4>
                 <p className="text-sm text-slate-600 leading-relaxed">{step.text}</p>
-                <div className="mt-6 flex items-center gap-2 text-xs font-bold text-brand-500">
+                <div className="mt-6 flex items-center gap-2 text-xs font-bold text-violet-700">
                   <span className="text-xl">✅</span>
                   <span>Done right</span>
                 </div>

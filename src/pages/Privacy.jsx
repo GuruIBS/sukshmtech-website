@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
 
 export default function Privacy() {
+  const { config } = useContactConfig();
   return (
     <section className="section max-w-3xl mx-auto">
       <div className="reveal p-8 lg:p-12 rounded-[2rem] border border-slate-200 bg-white shadow-soft">
@@ -14,33 +16,41 @@ export default function Privacy() {
 
         <h2 className="text-xl font-bold text-ink mt-12 mb-4">1. Introduction</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          Sukshm Technologies ('we', 'us', 'our') operates the website
-          <span className="font-medium text-ink">sukshmsoft.com</span>. This Privacy Policy explains how we collect,
-          use, disclose, and protect your information when you visit our site or contact us.
+          Sukshmsoft Technologies ('we', 'us', 'our') operates the website{' '}
+          <span className="font-medium text-ink">sukshmsoft.com</span>. This notice explains
+          how we use and protect information when you visit our site or contact us.
         </p>
 
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">2. Information We Collect</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          We may collect personal information such as your name, email address, phone
-          number, and message content when you submit our contact form. We may also
-          collect non-personal usage data (browser type, pages visited) for analytics.
+          If you submit the contact form, we receive your name, email address, selected
+          project type, timeline and message. The form includes a hidden anti-spam field.
+          Our hosting provider may also process technical request information in its
+          security logs. Do not include passwords, payment details or other sensitive
+          information in your message.
         </p>
 
         <h2 className="text-xl font-bold text-ink mt-10 mb-4">3. How We Use Your Information</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
-          We use your information to respond to your inquiries, provide quotes,
-          deliver services, and improve our website. We do not sell your personal
-          data to third parties.
+          We use enquiry details to respond to you, discuss possible work and provide
+          services when agreed. If the site is hosted on Netlify, Netlify processes
+          and stores submissions through Netlify Forms; submissions are accessible to
+          the site owner in the Netlify dashboard. The browser also loads typefaces
+          from Google Fonts, which means it requests font resources from Google.
+          We do not currently use analytics or advertising trackers on this site.
+          We do not sell enquiry information. We keep it only as long as reasonably
+          needed to respond, manage resulting work and meet applicable recordkeeping
+          obligations, then delete it when no longer needed.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-10 mb-4">4. Contact Us</h2>
+        <h2 className="text-xl font-bold text-ink mt-10 mb-4">4. Your Requests and Contact</h2>
         <p className="text-slate-600 leading-relaxed mb-6">
           If you have questions about this Privacy Policy or wish to access, correct,
           or delete your personal data, please contact us at{' '}
-          <a href="mailto:sukshmsoft@outlook.com" className="text-brand-600 hover:underline">
-            sukshmsoft@outlook.com
+          <a href={`mailto:${config.email}`} className="text-brand-600 hover:underline">
+            {config.email}
           </a>
-          or call <a href="tel:8624954249" className="text-brand-600 hover:underline">8624954249</a>.
+          {' '}or call <a href={getPhoneHref(config.phone)} className="text-brand-600 hover:underline">{config.phone}</a>.
         </p>
 
         <nav className="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-4">

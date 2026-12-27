@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import SEO from '../components/SEO';
-import { useContactConfig } from '../context/ContactConfigContext';
+import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
 
 export default function NotFound() {
   const { config } = useContactConfig();
@@ -51,7 +51,7 @@ export default function NotFound() {
           <div className="flex items-center justify-center gap-3">
             <Phone className="w-4 h-4 text-slate-400" />
             <a
-              href={`tel:${config.phone}`}
+              href={getPhoneHref(config.phone)}
               className="text-base font-medium text-ink hover:text-brand-600 transition-colors"
             >
               {config.phone}

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Sukshm Technologies — Websites, Custom Software & AI Solutions';
+const DEFAULT_TITLE = 'Sukshmsoft Technologies — Custom Software, Websites & AI';
 const DEFAULT_DESCRIPTION =
-  'Sukshm Technologies builds high-performing websites, custom business software, AI-driven solutions, and Sukshmsoft Retailer — our own inventory & billing platform.';
+  'Sukshmsoft Technologies works on custom software, websites, AI workflow automation, agents and prototypes shaped around business needs.';
 const DEFAULT_IMAGE = '/logo.png';
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://sukshmsoft.com';
 
@@ -14,7 +14,7 @@ const pages = {
   '/services': {
     title: 'Services — Website Development, Custom Software, AI Solutions',
     description:
-      'One partner for design, engineering, and intelligence. Websites, custom business solutions, AI-driven solutions, and product engineering by Sukshm Technologies.',
+      'Custom software, websites and AI workflow services scoped around your business requirements.',
   },
   '/industries': {
     title: 'Industries We Serve — Retail, Healthcare, Manufacturing & More',
@@ -22,29 +22,29 @@ const pages = {
       'Solutions built for your sector — retail, education, healthcare, manufacturing, logistics, and professional services.',
   },
   '/case-studies': {
-    title: 'Case Studies — Real Solutions, Measurable Results',
+    title: 'Illustrative Projects — Sukshmsoft Technologies',
     description:
-      'Real problems, real solutions. See how Sukshm Technologies helped clients cut costs, grow revenue, and ship faster.',
+      'Explore illustrative workflow examples. These are not client engagements or measured outcomes.',
   },
   '/technologies': {
-    title: 'Technologies We Use — React, Node.js, Python, AWS & More',
+    title: 'Engineering Approach — Sukshmsoft Technologies',
     description:
-      'Modern, maintainable, production-proven stack: React, Next.js, Node.js, Python, Laravel, AWS, Docker, and AI tooling.',
+      'How we consider business requirements, integrations, security and maintenance when planning software.',
   },
   '/about': {
-    title: 'About Sukshm Technologies — Small Team, Sharp Focus',
+    title: 'About Sukshmsoft Technologies',
     description:
-      'Small team, sharp focus, real outcomes. We combine craft and pragmatism to ship software your business actually uses.',
+      'Learn about Sukshmsoft Technologies and its approach to custom software, websites and AI-enabled workflows.',
   },
   '/process': {
     title: 'Our Process — Discover, Design, Build, Launch & Support',
     description:
-      'A simple, transparent process from first conversation to long-term support. You always know what’s happening and what comes next.',
+      'A clear project process with review points, deliverables and next steps agreed in the project plan.',
   },
   '/contact': {
-    title: 'Contact Sukshm Technologies — Start Your Project',
+    title: 'Contact Sukshmsoft Technologies',
     description:
-      'Have an idea? Let’s build it together. Email sukshmsoft@outlook.com or call 8624954249. We respond within one business day.',
+      'Contact Sukshmsoft Technologies to discuss a software, website or AI workflow requirement.',
   },
 };
 
@@ -64,7 +64,7 @@ export default function SEO({ title, description, image, path }) {
     if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}${currentPath}`);
     const ogImage = document.querySelector('meta[property="og:image"]');
     if (ogImage) ogImage.setAttribute('content', `${SITE_URL}${image || DEFAULT_IMAGE}`);
-  }, [currentPath, title, description, image]);
+  }, [currentPath, title, description, image, page.title, page.description]);
 
   return null;
 }
