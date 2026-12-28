@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import WhatsAppLink from './WhatsAppLink';
 
 const ICONS = {
   Code2: '💻',
@@ -125,12 +125,13 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-700 transition-colors"
+                <WhatsAppLink
+                  context={`service: ${s.title}`}
+                  message={`Hi, I would like to discuss ${s.title.toLowerCase()} with Sukshmsoft Technologies.`}
+                  className="text-sm font-bold text-brand-600 transition-colors hover:text-brand-700"
                 >
-                  Get this built <span className="text-xl">▶</span>
-                </Link>
+                  Discuss this service
+                </WhatsAppLink>
               </article>
             );
           })}

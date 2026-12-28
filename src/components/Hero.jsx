@@ -9,6 +9,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import SEO from './SEO';
+import WhatsAppLink from './WhatsAppLink';
 
 const services = [
   {
@@ -61,13 +62,12 @@ export default function Hero() {
               <Link to="/contact" className="btn btn-primary min-h-12 px-5">
                 Book a free consultation <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="https://wa.me/918624954249"
+              <WhatsAppLink
+                context="home page"
                 className="btn min-h-12 border border-white/20 bg-white/5 px-5 text-white hover:bg-white/10"
-                aria-label="Chat on WhatsApp"
               >
-                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-              </a>
+                Chat on WhatsApp
+              </WhatsAppLink>
             </div>
           </div>
 

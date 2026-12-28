@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
+import WhatsAppLink from './WhatsAppLink';
 
 const links = [
   { to: '/services', label: 'Services' },
@@ -50,16 +51,16 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 lg:h-24">
+        <div className="flex items-center justify-between gap-6 h-20 lg:h-24">
           <Link
             to="/"
-            className="flex items-center gap-2.5"
+            className="flex shrink-0 items-center gap-2.5"
             aria-label="Sukshmsoft Technologies home"
           >
             <Logo height={40} wide textVariant={useLightHeader ? 'light' : 'dark'} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-2 whitespace-nowrap text-xs font-medium lg:flex xl:gap-4 xl:text-sm">
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -77,10 +78,16 @@ export default function Navbar() {
             ))}
             <Link
               to="/contact"
-              className="ml-4 btn-primary px-6 py-3 text-sm font-bold shadow-soft hover:shadow-brand-500/40 transition-all"
+              className="btn-primary shrink-0 px-3 py-2 text-xs font-bold shadow-soft hover:shadow-brand-500/40 transition-all"
             >
               Start your project
             </Link>
+            <WhatsAppLink
+              context="navigation"
+              className="shrink-0 rounded-xl border border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+            >
+              WhatsApp
+            </WhatsAppLink>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -117,11 +124,17 @@ export default function Navbar() {
             ))}
             <Link
               to="/contact"
-              className="block w-full btn-primary text-center px-4 py-3 shadow-soft"
+              className="block w-full btn-primary px-4 py-3 text-center text-sm shadow-soft"
               onClick={() => setOpen(false)}
             >
               Start a project
             </Link>
+            <WhatsAppLink
+              context="mobile navigation"
+              className="w-full rounded-xl border border-emerald-500/30 px-4 py-3 text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+            >
+              Chat on WhatsApp
+            </WhatsAppLink>
           </div>
         </div>
       )}

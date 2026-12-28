@@ -137,6 +137,11 @@
     background: #F5F7FC;
   }
 
+  .whatsapp-floating {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  }
+
   .premium-card {
     @apply rounded-2xl border border-slate-200 bg-white;
     box-shadow: 0 12px 40px -32px rgba(10, 18, 48, 0.35);

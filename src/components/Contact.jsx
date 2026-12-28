@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SEO from './SEO';
 import { getPhoneHref, useContactConfig } from '../context/ContactConfigContext';
+import WhatsAppLink from './WhatsAppLink';
 
 export default function Contact() {
   const { config } = useContactConfig();
@@ -102,7 +103,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    Phone / WhatsApp
+                    Phone
                   </p>
                   <a
                     href={getPhoneHref(config.phone)}
@@ -124,6 +125,13 @@ export default function Contact() {
                 </div>
               </li>
             </ul>
+            <WhatsAppLink
+              context="contact page"
+              message="Hi, I would like to discuss a project with Sukshmsoft Technologies."
+              className="mt-8 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-white transition hover:bg-[#1fb95a]"
+            >
+              Chat with us on WhatsApp
+            </WhatsAppLink>
           </div>
 
           <div className="md:col-span-7 lg:col-span-6 reveal" style={{ transitionDelay: '100ms' }}>
