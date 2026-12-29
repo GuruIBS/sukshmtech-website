@@ -4,7 +4,7 @@ const DEFAULT_TITLE = 'Sukshmsoft Technologies — Custom Software, Websites & A
 const DEFAULT_DESCRIPTION =
   'Sukshmsoft Technologies works on custom software, websites, AI workflow automation, agents and prototypes shaped around business needs.';
 const DEFAULT_IMAGE = '/logo.png';
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://sukshmsoft.com';
+const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://www.sukshmsoft.com';
 
 const pages = {
   '/': {
