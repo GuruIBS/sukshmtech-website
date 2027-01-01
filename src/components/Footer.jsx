@@ -37,7 +37,7 @@ export default function Footer() {
               className="flex items-center gap-2.5 mb-8"
               aria-label="Sukshmsoft Technologies home"
             >
-              <Logo height={44} wide textVariant="light" />
+              <Logo height={64} wide textVariant="light" />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-8">
               Custom software, websites and AI-enabled workflows shaped around

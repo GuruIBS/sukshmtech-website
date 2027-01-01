@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import WhatsAppLink from './WhatsAppLink';
+import PWAInstallButton from './PWAInstallButton';
 
 const links = [
   { to: '/services', label: 'Services' },
@@ -57,7 +58,7 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-2.5"
             aria-label="Sukshmsoft Technologies home"
           >
-            <Logo height={40} wide textVariant={useLightHeader ? 'light' : 'dark'} />
+            <Logo height={56} wide textVariant={useLightHeader ? 'light' : 'dark'} />
           </Link>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-end gap-2 whitespace-nowrap text-xs font-medium lg:flex xl:gap-4 xl:text-sm">
@@ -88,9 +89,17 @@ export default function Navbar() {
             >
               WhatsApp
             </WhatsAppLink>
+            <PWAInstallButton
+              compact
+              className={`shrink-0 rounded-xl border p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                useLightHeader
+                  ? 'border-white/30 text-white hover:bg-white/10'
+                  : 'border-slate-300 text-ink hover:bg-slate-100'
+              }`}
+            />
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 lg:hidden">
             <button
               className={`lg:hidden p-2.5 rounded-2xl transition-colors ${
                 useLightHeader
@@ -135,6 +144,9 @@ export default function Navbar() {
             >
               Chat on WhatsApp
             </WhatsAppLink>
+            <PWAInstallButton
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-ink transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            />
           </div>
         </div>
       )}

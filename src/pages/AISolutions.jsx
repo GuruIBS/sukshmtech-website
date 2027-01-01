@@ -9,7 +9,6 @@ export default function AISolutions() {
   const [hourlyCost, setHourlyCost] = useState(500);
   const estimatedHours = useMemo(() => tasks * minutes / 60, [tasks, minutes]);
   const estimatedCost = useMemo(() => estimatedHours * hourlyCost, [estimatedHours, hourlyCost]);
-  const [active, setActive] = useState('WhatsApp');
 
   return (
     <>
@@ -29,15 +28,13 @@ export default function AISolutions() {
           <div className="lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
               {[['Lead capture', Mail], ['WhatsApp', MessageCircle], ['Workflow', Workflow], ['Human review', ShieldCheck]].map(([label, Icon]) => (
-                <button
+                <div
                   key={label}
-                  type="button"
-                  onClick={() => setActive(label)}
-                  className={`min-h-28 rounded-2xl border p-4 text-left transition ${active === label ? 'border-cyan-400 bg-cyan-400/10' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}
+                  className="min-h-28 rounded-2xl border border-white/10 bg-white/5 p-4"
                 >
-                  <Icon className={`h-5 w-5 ${active === label ? 'text-cyan-300' : 'text-slate-400'}`} />
+                  <Icon className="h-5 w-5 text-cyan-300" />
                   <span className="mt-3 block font-bold">{label}</span>
-                </button>
+                </div>
               ))}
             </div>
           </div>
@@ -58,6 +55,46 @@ export default function AISolutions() {
                 <p className="mt-3 text-slate-600">{text}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="container">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="kicker light">WhatsApp agent demo</span>
+            <h2 className="mt-4 text-3xl lg:text-5xl">A visible workflow from message to reply.</h2>
+            <p className="mt-5 leading-relaxed text-slate-600">
+              Incoming WhatsApp messages can be classified, answered by an approved AI assistant,
+              escalated for human review and logged for an audit trail.
+            </p>
+          </div>
+          <div className="mt-12 grid items-start gap-6 lg:grid-cols-12">
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-soft lg:col-span-5">
+              <div className="border-b border-slate-200 px-5 py-4">
+                <p className="text-sm font-bold text-ink">Customer conversation</p>
+              </div>
+              <img
+                src="/images/agent-ai-chat.jpg"
+                alt="Vaishali AI assistant answering a website and WhatsApp workflow enquiry"
+                className="w-full object-cover"
+              />
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-soft lg:col-span-7">
+              <div className="border-b border-slate-200 px-5 py-4">
+                <p className="text-sm font-bold text-ink">Automation workflow</p>
+              </div>
+              <img
+                src="/images/whatsapp-ai-workflow.png"
+                alt="WhatsApp AI agent workflow with answer, fallback, review and logging steps"
+                className="w-full object-cover"
+              />
+            </figure>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link to="/contact" className="btn btn-primary min-h-12 px-5">
+              Plan a WhatsApp agent <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
